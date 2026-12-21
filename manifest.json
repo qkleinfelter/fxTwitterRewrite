@@ -1,21 +1,28 @@
 {
   "manifest_version": 2,
   "name": "Fxtwitter Link Rewrite",
-  "version": "1.4",
-  "description": "Rewrites links copied from twitter to be to fxtwitter.com for better unfurling in Discord and other places.",
+  "version": "1.5",
+  "description": "Rewrites links copied from twitter to use fixupx.com, or a domain of your choice, for better unfurling in Discord and other places.",
   "content_scripts": [
     {
       "matches": ["*://x.com/*", "*://twitter.com/*"],
-      "js": ["fxtwitterRewrite.js"]
+      "js": ["settings.js", "fxtwitterRewrite.js"]
     }
   ],
+  "browser_action": {
+    "default_title": "Fxtwitter Link Rewrite",
+    "default_popup": "popup.html"
+  },
   "browser_specific_settings": {
     "gecko": {
-      "id": "fxtwitterrewrite@qkleinfelter.com"
+      "id": "fxtwitterrewrite@qkleinfelter.com",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     },
     "gecko_android": {
       "strict_min_version": "113.0"
     }
   },
-  "permissions": ["activeTab", "clipboardRead", "clipboardWrite"]
+  "permissions": ["activeTab", "clipboardRead", "clipboardWrite", "storage"]
 }

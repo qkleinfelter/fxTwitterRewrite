@@ -1,0 +1,40 @@
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  box-sizing: border-box;
+  min-width: 260px;
+  margin: 0;
+  padding: 16px;
+  font: 14px system-ui, sans-serif;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 8px;
+  font: inherit;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+button {
+  padding: 5px 12px;
+  font: inherit;
+}
+
+#status {
+  min-height: 1.3em;
+  margin: 10px 0 0;
+}
