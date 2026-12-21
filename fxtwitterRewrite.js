@@ -42,10 +42,12 @@ function writeToClipboard(text) {
   );
 }
 
-function writeNewLinkToClipboard(text) {
-  let newText = text
-    .replace("twitter.com", "fxtwitter.com")
-    .replace("x.com", "fixupx.com");
+async function writeNewLinkToClipboard(text) {
+  const domain = await getDomain();
+  const newText = text.replace(
+    /^(https?:\/\/)(?:www\.)?(?:twitter|x)\.com(?=\/)/i,
+    (match, protocol) => protocol + domain
+  );
   // Remove Twitter tracking parameters
   let urlWithQueryParamsRemoved = removeQueryParams(newText, ["a", "s", "t"]);
   writeToClipboard(urlWithQueryParamsRemoved);

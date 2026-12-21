@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fxtwitter Link Rewrite</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <form id="settings" novalidate>
+      <label for="domain">Replace x.com with</label>
+      <input
+        id="domain"
+        type="text"
+        inputmode="url"
+        autocapitalize="off"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="fixupx.com"
+        aria-describedby="status"
+      />
+      <div class="buttons">
+        <button type="submit">Save</button>
+        <button type="button" id="reset">Reset to default</button>
+      </div>
+      <p id="status" role="status"></p>
+    </form>
+    <script src="settings.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
